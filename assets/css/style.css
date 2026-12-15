@@ -1,0 +1,325 @@
+/* ==========================================================================
+   PercabanganC - Custom Stylesheet
+   Tema: Indigo (#4F46E5), Teal (#0D9488), Dark Slate (#0F172A)
+   ========================================================================== */
+
+:root {
+  --color-primary: #4F46E5;
+  --color-primary-dark: #4338CA;
+  --color-accent: #0D9488;
+  --color-accent-light: #14B8A6;
+  --color-code-bg: #0F172A;
+  --color-code-surface: #1E293B;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #F8FAFC;
+  color: #0F172A;
+}
+
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Transisi Halaman SPA */
+.page-section {
+  display: none;
+  animation: fadeSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.page-section.active {
+  display: block;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseHighlight {
+  0%, 100% {
+    box-shadow: inset 3px 0 0 0 #14B8A6;
+  }
+  50% {
+    box-shadow: inset 4px 0 0 0 #2DD4BF;
+  }
+}
+
+/* Navigasi Aktif */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link.active {
+  color: #4F46E5;
+  background-color: #EEF2FF;
+}
+
+/* Blok Kode Bahasa C dengan Line Numbers & Syntax Highlighting */
+.code-window {
+  background-color: var(--color-code-bg);
+  border: 1px solid #1E293B;
+  border-radius: 0.875rem;
+  overflow: hidden;
+  box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.45);
+}
+
+.code-header {
+  background-color: #1E293B;
+  border-bottom: 1px solid #334155;
+  padding: 0.625rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.code-body {
+  padding: 0.875rem 0;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: #E2E8F0;
+}
+
+.code-line {
+  display: flex;
+  align-items: flex-start;
+  padding: 0.125rem 1rem 0.125rem 0;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+  border-left: 3px solid transparent;
+  min-width: max-content;
+}
+
+.code-line.line-highlighted {
+  background-color: rgba(13, 148, 136, 0.22);
+  border-left-color: #14B8A6;
+  animation: pulseHighlight 1.8s ease-in-out infinite;
+}
+
+.code-line.line-highlighted .line-num {
+  color: #5EEAD4;
+  font-weight: 700;
+}
+
+.code-line.line-error-highlight {
+  background-color: rgba(239, 68, 68, 0.16);
+  border-left-color: #F87171;
+}
+
+.line-num {
+  user-select: none;
+  width: 2.75rem;
+  flex-shrink: 0;
+  text-align: right;
+  padding-right: 1rem;
+  color: #64748B;
+  font-size: 0.78rem;
+}
+
+.line-content {
+  white-space: pre;
+  flex: 1;
+}
+
+/* Token Warna Syntax Highlighting Bahasa C */
+.tok-preproc { color: #C084FC; font-weight: 500; }  /* #include, #define */
+.tok-header  { color: #34D399; }                    /* <stdio.h> */
+.tok-kw      { color: #818CF8; font-weight: 600; }  /* if, else, return */
+.tok-type    { color: #38BDF8; font-weight: 600; }  /* int, char, float, void */
+.tok-func    { color: #60A5FA; }                    /* printf, main, scanf */
+.tok-str     { color: #A7F3D0; }                    /* "..." */
+.tok-num     { color: #FBBF24; }                    /* 0, 75, 90 */
+.tok-op      { color: #F472B6; }                    /* >=, ==, &&, = */
+.tok-comment { color: #64748B; font-style: italic; }/* // komentar */
+.tok-blank   {
+  display: inline-block;
+  background-color: rgba(79, 70, 229, 0.28);
+  border: 1px dashed #818CF8;
+  color: #C7D2FE;
+  padding: 0 0.45rem;
+  border-radius: 0.35rem;
+  font-weight: 600;
+}
+
+/* Opsi Kuis Interaktif */
+.quiz-option {
+  transition: all 0.18s ease;
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: #6366F1;
+  background-color: #F5F3FF;
+  transform: translateY(-1px);
+}
+
+.quiz-option.selected {
+  border-color: #4F46E5;
+  background-color: #EEF2FF;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+.quiz-option.correct {
+  border-color: #059669;
+  background-color: #ECFDF5;
+  color: #065F46;
+}
+
+.quiz-option.wrong {
+  border-color: #DC2626;
+  background-color: #FEF2F2;
+  color: #991B1B;
+}
+
+/* Level Pill */
+.level-pill {
+  transition: all 0.2s ease;
+}
+
+.level-pill.active {
+  background-color: #4F46E5;
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px -3px rgba(79, 70, 229, 0.45);
+}
+
+/* Scrollbar halus untuk blok kode */
+.code-body::-webkit-scrollbar {
+  height: 8px;
+}
+
+.code-body::-webkit-scrollbar-track {
+  background: #0F172A;
+}
+
+.code-body::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
+.code-body::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Animasi feedback card */
+.feedback-enter {
+  animation: fadeSlideIn 0.25s ease-out forwards;
+}
+
+/* Tab sintaks interaktif */
+.syntax-tab.active {
+  background-color: #0F172A;
+  color: #FFFFFF;
+  border-color: #0F172A;
+}
+
+/* ==========================================================================
+   Live Coding Drill — Mode Switcher, Text Editor & Console
+   ========================================================================== */
+.drill-mode-tab {
+  transition: all 0.2s ease;
+}
+
+.drill-mode-tab.active {
+  background-color: #4F46E5;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px -2px rgba(79, 70, 229, 0.35);
+}
+
+.challenge-pill {
+  transition: all 0.18s ease;
+}
+
+.challenge-pill.active {
+  background-color: #4F46E5;
+  color: #FFFFFF;
+  border-color: #4F46E5;
+}
+
+.challenge-pill.solved:not(.active) {
+  background-color: #ECFDF5;
+  color: #047857;
+  border-color: #A7F3D0;
+}
+
+.editor-shell {
+  display: flex;
+  background-color: #0F172A;
+  height: 340px;
+  position: relative;
+  overflow: hidden;
+}
+
+.editor-gutter {
+  width: 3rem;
+  flex-shrink: 0;
+  background-color: #0B1220;
+  border-right: 1px solid #1E293B;
+  color: #64748B;
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  padding: 0.875rem 0.65rem 0.875rem 0.25rem;
+  text-align: right;
+  user-select: none;
+  overflow: hidden;
+}
+
+.editor-gutter-line {
+  display: block;
+}
+
+.editor-textarea {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  background-color: #0F172A;
+  color: #E2E8F0;
+  caret-color: #2DD4BF;
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  padding: 0.875rem 1rem;
+  border: 0;
+  outline: none;
+  resize: none;
+  white-space: pre;
+  overflow: auto;
+  tab-size: 4;
+}
+
+.editor-textarea::selection {
+  background-color: rgba(79, 70, 229, 0.45);
+}
+
+.editor-textarea::-webkit-scrollbar,
+.console-body::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.editor-textarea::-webkit-scrollbar-track,
+.console-body::-webkit-scrollbar-track {
+  background: #0F172A;
+}
+
+.editor-textarea::-webkit-scrollbar-thumb,
+.console-body::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
+.editor-textarea::-webkit-scrollbar-thumb:hover,
+.console-body::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
