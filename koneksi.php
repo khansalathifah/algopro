@@ -7,6 +7,6 @@ $database = "algopro";
 $conn = mysqli_connect($host, $user, $password, $database);
 
 if (!$conn) {
-    die("Koneksi gagal: " . mysqli_connect_error());
+    die("Koneksi gabisa: " . mysqli_connect_error());
 }
 ?>
